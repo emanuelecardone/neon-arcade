@@ -23,7 +23,7 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
         <span class="game-card-badge">{{ badge() }}</span>
       </div>
       <h2>{{ title() }}</h2>
-      <p>{{ description() }}</p>
+      <p tabindex="0">{{ description() }}</p>
       <app-button variant="compact" (clicked)="play.emit(gameId())">
         {{ actionLabel() }} <app-icon name="arrow" />
       </app-button>
@@ -125,10 +125,19 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
       color: var(--muted);
       font-size: 13px;
       line-height: 1.65;
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 4;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    p::-webkit-scrollbar {
+      display: none;
+    }
+
+    p:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
 
     app-button {
@@ -183,7 +192,6 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
         font-size: 10px;
         line-height: 1.4;
         overflow-wrap: anywhere;
-        -webkit-line-clamp: 3;
       }
     }
 

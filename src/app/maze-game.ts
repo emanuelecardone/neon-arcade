@@ -1,7 +1,10 @@
 import {
+  afterNextRender,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
+  inject,
   input,
   output,
   signal,
@@ -93,7 +96,9 @@ const movement: Record<Direction, { x: number; y: number }> = {
   styleUrl: './maze-game.css',
 })
 export class MazeGameComponent {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private resizeObserver: ResizeObserver | undefined;
 
   readonly language = input<Language>('en');
   readonly theme = input<Theme>('dark');
@@ -109,6 +114,19 @@ export class MazeGameComponent {
   private maze: boolean[][] = [];
   private player = { x: 1, y: 1 };
   private exit = { x: 0, y: 0 };
+
+  constructor() {
+    afterNextRender(() => {
+      const canvas = this.canvasRef()?.nativeElement;
+      if (!canvas || typeof ResizeObserver === 'undefined') {
+        return;
+      }
+
+      this.resizeObserver = new ResizeObserver(() => this.drawMaze());
+      this.resizeObserver.observe(canvas);
+    });
+    this.destroyRef.onDestroy(() => this.resizeObserver?.disconnect());
+  }
 
   protected startLevel(): void {
     const level = this.currentLevel();
