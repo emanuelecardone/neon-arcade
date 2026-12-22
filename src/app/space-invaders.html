@@ -1,5 +1,5 @@
 <section class="space-invaders" [class.invaders-light]="theme() === 'light'">
-  <header class="invaders-header">
+  <header class="mission-toolbar">
     <div>
       <p class="invaders-eyebrow">{{ copy().eyebrow }}</p>
       <h2>{{ copy().title }}</h2>
@@ -88,7 +88,9 @@
           (pointerup)="onControlUp('left')"
           (pointercancel)="onControlUp('left')"
           (lostpointercapture)="onControlUp('left')"
-        >‹</button>
+        >
+          ‹
+        </button>
         <button
           type="button"
           class="invader-control"
@@ -97,7 +99,9 @@
           (pointerup)="onControlUp('right')"
           (pointercancel)="onControlUp('right')"
           (lostpointercapture)="onControlUp('right')"
-        >›</button>
+        >
+          ›
+        </button>
       </div>
       <button
         type="button"
@@ -107,7 +111,9 @@
         (pointerup)="onControlUp('fire')"
         (pointercancel)="onControlUp('fire')"
         (lostpointercapture)="onControlUp('fire')"
-      ><app-icon name="bolt" /><span>{{ copy().fireLabel }}</span></button>
+      >
+        <app-icon name="bolt" /><span>{{ copy().fireLabel }}</span>
+      </button>
     </div>
   } @else if (phase() === 'playing') {
     <p class="invaders-keyboard-hint">{{ copy().move }} · {{ copy().fire }}</p>

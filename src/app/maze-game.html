@@ -1,5 +1,5 @@
 <section class="maze-game" [class.maze-light]="theme() === 'light'">
-  <header class="maze-header">
+  <header class="mission-toolbar">
     <div>
       <p class="maze-eyebrow">{{ copy().eyebrow }}</p>
       <h2>{{ copy().title }}</h2>
@@ -10,9 +10,18 @@
   </header>
 
   <div class="maze-stats">
-    <div><span>{{ copy().level }}</span><strong>{{ currentLevel() }} / 50</strong></div>
-    <div><span>{{ copy().moves }}</span><strong>{{ moves() }}</strong></div>
-    <div><span>{{ copy().unlocked }}</span><strong>{{ highestLevel() }} / 50</strong></div>
+    <div>
+      <span>{{ copy().level }}</span
+      ><strong>{{ currentLevel() }} / 50</strong>
+    </div>
+    <div>
+      <span>{{ copy().moves }}</span
+      ><strong>{{ moves() }}</strong>
+    </div>
+    <div>
+      <span>{{ copy().unlocked }}</span
+      ><strong>{{ highestLevel() }} / 50</strong>
+    </div>
   </div>
 
   <div class="maze-scene">
@@ -64,10 +73,38 @@
   @if (phase() === 'playing' && touchInput) {
     <div class="maze-controls" role="group" [attr.aria-label]="copy().controlsLabel">
       <div class="maze-dpad">
-        <button type="button" class="maze-direction maze-up" [attr.aria-label]="copy().up" (pointerdown)="moveWithTouch('up', $event)">↑</button>
-        <button type="button" class="maze-direction maze-left" [attr.aria-label]="copy().left" (pointerdown)="moveWithTouch('left', $event)">←</button>
-        <button type="button" class="maze-direction maze-down" [attr.aria-label]="copy().down" (pointerdown)="moveWithTouch('down', $event)">↓</button>
-        <button type="button" class="maze-direction maze-right" [attr.aria-label]="copy().right" (pointerdown)="moveWithTouch('right', $event)">→</button>
+        <button
+          type="button"
+          class="maze-direction maze-up"
+          [attr.aria-label]="copy().up"
+          (pointerdown)="moveWithTouch('up', $event)"
+        >
+          ↑
+        </button>
+        <button
+          type="button"
+          class="maze-direction maze-left"
+          [attr.aria-label]="copy().left"
+          (pointerdown)="moveWithTouch('left', $event)"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="maze-direction maze-down"
+          [attr.aria-label]="copy().down"
+          (pointerdown)="moveWithTouch('down', $event)"
+        >
+          ↓
+        </button>
+        <button
+          type="button"
+          class="maze-direction maze-right"
+          [attr.aria-label]="copy().right"
+          (pointerdown)="moveWithTouch('right', $event)"
+        >
+          →
+        </button>
       </div>
       <p>{{ copy().touchHint }}</p>
     </div>

@@ -1,5 +1,5 @@
 <section class="run-gun-game" [class.run-gun-light]="theme() === 'light'">
-  <header class="run-gun-header">
+  <header class="mission-toolbar">
     <div>
       <p class="run-gun-eyebrow">{{ copy().eyebrow }}</p>
       <h2>{{ copy().title }}</h2>
@@ -10,10 +10,22 @@
   </header>
 
   <div class="run-gun-stats">
-    <div><span>{{ copy().level }}</span><strong>{{ level() }} / 20</strong></div>
-    <div><span>{{ copy().kills }}</span><strong>{{ kills() }} / {{ targetKillCount() }}</strong></div>
-    <div><span>{{ copy().lives }}</span><strong>{{ lives() }}</strong></div>
-    <div><span>{{ copy().unlocked }}</span><strong>{{ highestLevel() }} / 20</strong></div>
+    <div>
+      <span>{{ copy().level }}</span
+      ><strong>{{ level() }} / 20</strong>
+    </div>
+    <div>
+      <span>{{ copy().kills }}</span
+      ><strong>{{ kills() }} / {{ targetKillCount() }}</strong>
+    </div>
+    <div>
+      <span>{{ copy().lives }}</span
+      ><strong>{{ lives() }}</strong>
+    </div>
+    <div>
+      <span>{{ copy().unlocked }}</span
+      ><strong>{{ highestLevel() }} / 20</strong>
+    </div>
   </div>
 
   <div class="run-gun-scene">
@@ -82,7 +94,9 @@
           (pointerup)="onControlUp('left')"
           (pointercancel)="onControlUp('left')"
           (lostpointercapture)="onControlUp('left')"
-        >←</button>
+        >
+          ←
+        </button>
         <button
           type="button"
           [attr.aria-label]="copy().right"
@@ -90,7 +104,9 @@
           (pointerup)="onControlUp('right')"
           (pointercancel)="onControlUp('right')"
           (lostpointercapture)="onControlUp('right')"
-        >→</button>
+        >
+          →
+        </button>
       </div>
       <button
         type="button"
@@ -100,7 +116,9 @@
         (pointerup)="onControlUp('fire')"
         (pointercancel)="onControlUp('fire')"
         (lostpointercapture)="onControlUp('fire')"
-      ><app-icon name="bolt" /><span>{{ copy().fireLabel }}</span></button>
+      >
+        <app-icon name="bolt" /><span>{{ copy().fireLabel }}</span>
+      </button>
     </div>
   } @else if (phase() === 'playing') {
     <p class="run-gun-key-hint">{{ copy().move }} · {{ copy().fire }}</p>

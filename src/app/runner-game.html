@@ -1,5 +1,5 @@
 <section class="runner-game" [class.runner-light]="theme() === 'light'">
-  <header class="runner-header">
+  <header class="mission-toolbar">
     <div>
       <p class="runner-eyebrow">{{ copy().eyebrow }}</p>
       <h2>{{ copy().title }}</h2>
@@ -28,7 +28,9 @@
           <span class="runner-key-hint">{{ copy().keyboardHint }}</span>
         }
       } @else {
-        <span class="runner-key-hint">{{ mobileInput ? copy().touchHint : copy().keyboardHint }}</span>
+        <span class="runner-key-hint">{{
+          mobileInput ? copy().touchHint : copy().keyboardHint
+        }}</span>
       }
     </div>
   </div>

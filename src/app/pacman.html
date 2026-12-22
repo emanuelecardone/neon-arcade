@@ -1,5 +1,5 @@
 <section class="pacman-game" [class.pacman-light]="theme() === 'light'">
-  <header class="pacman-header">
+  <header class="mission-toolbar">
     <div>
       <p class="pacman-eyebrow">{{ copy().eyebrow }}</p>
       <h2>{{ copy().title }}</h2>
@@ -86,7 +86,9 @@
           (pointerup)="onDirectionUp('up')"
           (pointercancel)="onDirectionUp('up')"
           (lostpointercapture)="onDirectionUp('up')"
-        >↑</button>
+        >
+          ↑
+        </button>
         <button
           type="button"
           class="pacman-direction pacman-left"
@@ -95,7 +97,9 @@
           (pointerup)="onDirectionUp('left')"
           (pointercancel)="onDirectionUp('left')"
           (lostpointercapture)="onDirectionUp('left')"
-        >←</button>
+        >
+          ←
+        </button>
         <button
           type="button"
           class="pacman-direction pacman-down"
@@ -104,7 +108,9 @@
           (pointerup)="onDirectionUp('down')"
           (pointercancel)="onDirectionUp('down')"
           (lostpointercapture)="onDirectionUp('down')"
-        >↓</button>
+        >
+          ↓
+        </button>
         <button
           type="button"
           class="pacman-direction pacman-right"
@@ -113,7 +119,9 @@
           (pointerup)="onDirectionUp('right')"
           (pointercancel)="onDirectionUp('right')"
           (lostpointercapture)="onDirectionUp('right')"
-        >→</button>
+        >
+          →
+        </button>
       </div>
       <p>{{ copy().touchHint }}</p>
     </div>
