@@ -247,6 +247,8 @@ export class App {
   private intervalId: number | undefined;
   private nextTargetId = 0;
   private joystickPointerId: number | null = null;
+  private joystickFrameId: number | undefined;
+  private joystickLastFrameTime: number | null = null;
   private joystickVector = { x: 0, y: 0 };
 
   protected readonly language = signal<Language>(this.loadLanguage());
@@ -458,6 +460,8 @@ export class App {
     this.joystickPointerId = event.pointerId;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     this.onJoystickMove(event);
+    this.joystickLastFrameTime = null;
+    this.joystickFrameId = window.requestAnimationFrame((time) => this.updateJoystickAim(time));
   }
 
   protected onJoystickMove(event: PointerEvent): void {
@@ -486,6 +490,7 @@ export class App {
 
     this.joystickPointerId = null;
     this.joystickVector = { x: 0, y: 0 };
+    this.stopJoystickAnimation();
     this.joystickTransform.set('translate(-50%, -50%)');
   }
 
@@ -570,12 +575,6 @@ export class App {
     }
 
     this.moveTargets();
-    if (this.mobileInput && Math.hypot(this.joystickVector.x, this.joystickVector.y) > 0) {
-      this.setReticle(
-        this.reticle().x + this.joystickVector.x * 2.4,
-        this.reticle().y + this.joystickVector.y * 2.4,
-      );
-    }
 
     const nextTime = Math.max(0, Math.round((this.remainingTime() - 0.1) * 10) / 10);
     this.remainingTime.set(nextTime);
@@ -764,5 +763,38 @@ export class App {
       window.clearInterval(this.intervalId);
       this.intervalId = undefined;
     }
+    this.joystickPointerId = null;
+    this.joystickVector = { x: 0, y: 0 };
+    this.stopJoystickAnimation();
+  }
+
+  private updateJoystickAim(time: number): void {
+    this.joystickFrameId = undefined;
+    if (this.joystickPointerId === null || this.gameState() !== 'playing') {
+      this.stopJoystickAnimation();
+      return;
+    }
+
+    if (this.joystickLastFrameTime !== null) {
+      const elapsed = Math.max(0, Math.min(32, time - this.joystickLastFrameTime));
+      const point = this.reticle();
+      this.setReticle(
+        point.x + this.joystickVector.x * (elapsed / 100) * 2.4,
+        point.y + this.joystickVector.y * (elapsed / 100) * 2.4,
+      );
+    }
+
+    this.joystickLastFrameTime = time;
+    this.joystickFrameId = window.requestAnimationFrame((nextTime) =>
+      this.updateJoystickAim(nextTime),
+    );
+  }
+
+  private stopJoystickAnimation(): void {
+    if (this.joystickFrameId !== undefined) {
+      window.cancelAnimationFrame(this.joystickFrameId);
+      this.joystickFrameId = undefined;
+    }
+    this.joystickLastFrameTime = null;
   }
 }

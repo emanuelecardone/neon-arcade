@@ -57,6 +57,57 @@ describe('App', () => {
     fixture.destroy();
   });
 
+  it('moves the touch reticle on animation frames', async () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => undefined);
+
+    const fixture = TestBed.createComponent(App);
+    try {
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      (compiled.querySelector('app-game-card:first-child button') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      (compiled.querySelector('.board-overlay app-button button') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      const joystick = compiled.querySelector('.joystick') as HTMLElement;
+      joystick.setPointerCapture = vi.fn();
+      vi.spyOn(joystick, 'getBoundingClientRect').mockReturnValue({
+        x: 0,
+        y: 0,
+        left: 0,
+        top: 0,
+        right: 82,
+        bottom: 82,
+        width: 82,
+        height: 82,
+        toJSON: () => ({}),
+      });
+      const pointerDown = new Event('pointerdown', { bubbles: true });
+      Object.defineProperties(pointerDown, {
+        pointerId: { value: 1 },
+        clientX: { value: 82 },
+        clientY: { value: 41 },
+      });
+      joystick.dispatchEvent(pointerDown);
+
+      for (let time = 1000; time <= 1048; time += 16) {
+        frames.splice(0).forEach((frame) => frame(time));
+      }
+      fixture.detectChanges();
+
+      const reticle = compiled.querySelector('.aim-reticle') as HTMLElement;
+      expect(Number.parseFloat(reticle.style.left)).toBeGreaterThan(50.5);
+    } finally {
+      fixture.destroy();
+      vi.restoreAllMocks();
+    }
+  });
+
   it('opens the runner and returns to the game picker', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

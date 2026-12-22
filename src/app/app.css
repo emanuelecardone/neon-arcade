@@ -88,6 +88,25 @@ app-root {
   flex: 0 0 auto;
 }
 
+.app-shell:not(.game-active) {
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.app-shell:not(.game-active) .topbar {
+  flex: 0 0 78px;
+}
+
+.app-shell:not(.game-active) .main-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .ambient {
   position: absolute;
   z-index: -1;
@@ -264,6 +283,12 @@ app-root {
   color: #334155;
 }
 
+.theme-light .mission-toolbar app-button button {
+  border-color: rgb(23 36 52 / 25%);
+  background: rgb(23 36 52 / 7%);
+  color: #172434;
+}
+
 .main-content {
   width: min(100% - 3rem, 960px);
   margin: 0 auto;
@@ -271,17 +296,21 @@ app-root {
 }
 
 .game-menu-intro {
-  margin-bottom: 34px;
+  flex: 0 0 auto;
+  margin-bottom: 24px;
 }
 
 .game-selection-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .game-selection-grid > app-game-card {
-  flex: 0 0 calc((100% - 36px) / 3);
+  height: 100%;
   min-width: 0;
 }
 
@@ -348,6 +377,13 @@ app-root {
   justify-content: space-between;
   gap: 18px;
   padding: 20px 25px;
+}
+
+.mission-details {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 30px;
 }
 
 .mission-name {
@@ -708,6 +744,23 @@ app-root {
   gap: 12px;
 }
 
+.app-shell:not(.game-active) .assistant {
+  top: 11px;
+  right: calc(max(14px, (100vw - 1120px) / 2) + 48px);
+  bottom: auto;
+}
+
+.app-shell:not(.game-active) .assistant > app-button button {
+  width: 40px;
+  height: 40px;
+}
+
+.app-shell:not(.game-active) .assistant-open {
+  top: auto;
+  right: max(15px, (100vw - 1120px) / 2);
+  bottom: 25px;
+}
+
 .chat-panel {
   display: flex;
   width: min(360px, calc(100vw - 32px));
@@ -964,6 +1017,20 @@ app-root {
     flex-basis: 56px;
   }
 
+  .app-shell:not(.game-active) .topbar {
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .app-shell:not(.game-active) .assistant:not(.assistant-open) {
+    top: 8px;
+  }
+
+  .app-shell:not(.game-active) .assistant-open {
+    right: 15px;
+    bottom: 15px;
+  }
+
   .app-shell.game-active .main-content {
     padding: 8px 0;
   }
@@ -973,15 +1040,15 @@ app-root {
   }
 
   .main-content {
-    padding-top: 26px;
+    padding: 14px 0;
   }
 
   .game-selection-grid {
     gap: 8px;
   }
 
-  .game-selection-grid > app-game-card {
-    flex-basis: calc((100% - 16px) / 3);
+  .game-menu-intro {
+    margin-bottom: 14px;
   }
 
   .intro {
@@ -999,7 +1066,19 @@ app-root {
 
   .mission-toolbar {
     min-height: 80px;
+    gap: 8px;
     padding: 14px;
+  }
+
+  .mission-details {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .mission-name {
+    gap: 8px;
   }
 
   .mission-icon {
@@ -1076,6 +1155,32 @@ app-root {
 }
 
 @media (max-height: 520px) {
+  .app-shell:not(.game-active) .topbar {
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .app-shell:not(.game-active) .main-content {
+    padding: 6px 0;
+  }
+
+  .game-menu-intro {
+    margin-bottom: 6px;
+  }
+
+  .game-menu-intro h1 {
+    margin: 4px 0;
+    font-size: clamp(22px, 4vw, 30px);
+  }
+
+  .game-menu-intro > p {
+    display: none;
+  }
+
+  .game-selection-grid {
+    gap: 8px;
+  }
+
   .app-shell.game-active {
     --game-card-padding: 8px;
     --game-header-gap: 6px;

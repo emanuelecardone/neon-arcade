@@ -141,21 +141,23 @@
 
       <section class="mission-card" [attr.aria-label]="copy().game">
         <div class="mission-toolbar">
-          <div class="mission-name">
-            <app-button variant="icon" [ariaLabel]="copy().backToMenu" (clicked)="backToMenu()">
-              <app-icon name="arrow-left" />
-            </app-button>
-            <span class="mission-icon"><app-icon name="crosshair" /></span>
-            <div>
-              <p class="eyebrow-small">{{ copy().activeMission }}</p>
-              <h2>{{ copy().level }} <span>{{ currentLevel() }}</span><span class="muted-level"> / 100</span></h2>
+          <div class="mission-details">
+            <div class="mission-name">
+              <span class="mission-icon"><app-icon name="crosshair" /></span>
+              <div>
+                <p class="eyebrow-small">{{ copy().activeMission }}</p>
+                <h2>{{ copy().level }} <span>{{ currentLevel() }}</span><span class="muted-level"> / 100</span></h2>
+              </div>
+            </div>
+            <div class="level-progress" [attr.aria-label]="progressLabel()">
+              <span>{{ copy().progress }}</span>
+              <div class="progress-track"><div [style.width.%]="progressPercent()"></div></div>
+              <strong>{{ progressPercent() }}%</strong>
             </div>
           </div>
-          <div class="level-progress" [attr.aria-label]="progressLabel()">
-            <span>{{ copy().progress }}</span>
-            <div class="progress-track"><div [style.width.%]="progressPercent()"></div></div>
-            <strong>{{ progressPercent() }}%</strong>
-          </div>
+          <app-button variant="icon" [ariaLabel]="copy().backToMenu" (clicked)="backToMenu()">
+            <app-icon name="arrow-left" />
+          </app-button>
         </div>
 
         <div class="stat-strip">

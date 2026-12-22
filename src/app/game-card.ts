@@ -41,8 +41,8 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
       display: flex;
       min-width: 0;
       width: 100%;
-      height: 270px;
-      min-height: 270px;
+      height: 100%;
+      min-height: 0;
       flex-direction: column;
       padding: 24px;
       border: 1px solid var(--panel-border);
@@ -137,8 +137,6 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
 
     @media (max-width: 640px) {
       .game-card {
-        height: 230px;
-        min-height: 230px;
         padding: 10px;
       }
 
@@ -186,6 +184,37 @@ type CardIcon = 'crosshair' | 'bolt' | 'alien' | 'pacman' | 'maze' | 'soldier';
         line-height: 1.4;
         overflow-wrap: anywhere;
         -webkit-line-clamp: 3;
+      }
+    }
+
+    @media (max-height: 520px) {
+      .game-card {
+        padding: 10px;
+      }
+
+      .card-heading {
+        flex-direction: row;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .game-card-icon {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+      }
+
+      .game-card-badge {
+        font-size: 7px;
+      }
+
+      h2 {
+        margin-bottom: 6px;
+        font-size: 12px;
+      }
+
+      p {
+        display: none;
       }
     }
   `,
