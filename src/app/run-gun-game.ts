@@ -358,6 +358,7 @@ export class RunGunGameComponent {
     );
     if (hit) {
       hit.x = -100;
+      this.kills.update((kills) => kills + 1);
       this.lives.update((lives) => lives - 1);
       this.hitCooldown = 1;
     }

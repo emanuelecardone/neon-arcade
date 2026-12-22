@@ -744,23 +744,6 @@ app-root {
   gap: 12px;
 }
 
-.app-shell:not(.game-active) .assistant {
-  top: 11px;
-  right: calc(max(14px, (100vw - 1120px) / 2) + 48px);
-  bottom: auto;
-}
-
-.app-shell:not(.game-active) .assistant > app-button button {
-  width: 40px;
-  height: 40px;
-}
-
-.app-shell:not(.game-active) .assistant-open {
-  top: auto;
-  right: max(15px, (100vw - 1120px) / 2);
-  bottom: 25px;
-}
-
 .chat-panel {
   display: flex;
   width: min(360px, calc(100vw - 32px));
@@ -996,8 +979,20 @@ app-root {
     letter-spacing: 0.14em;
   }
 
-  .assistant {
-    right: 15px;
+  .app-shell .assistant:not(.assistant-open) {
+    top: 8px;
+    right: calc(max(14px, (100vw - 1120px) / 2) + 48px);
+    bottom: auto;
+  }
+
+  .app-shell .assistant > app-button button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-shell .assistant-open {
+    top: auto;
+    right: max(15px, (100vw - 1120px) / 2);
     bottom: 15px;
   }
 }
@@ -1020,15 +1015,6 @@ app-root {
   .app-shell:not(.game-active) .topbar {
     height: 56px;
     flex-basis: 56px;
-  }
-
-  .app-shell:not(.game-active) .assistant:not(.assistant-open) {
-    top: 8px;
-  }
-
-  .app-shell:not(.game-active) .assistant-open {
-    right: 15px;
-    bottom: 15px;
   }
 
   .app-shell.game-active .main-content {

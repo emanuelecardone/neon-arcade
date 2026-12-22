@@ -119,6 +119,7 @@ export class MazeGameComponent {
     this.moves.set(0);
     this.phase.set('playing');
     this.drawMaze();
+    window.requestAnimationFrame(() => this.drawMaze());
     this.canvasRef()?.nativeElement.focus({ preventScroll: true });
   }
 
