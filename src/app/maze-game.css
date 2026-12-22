@@ -199,7 +199,7 @@
   grid-template:
     repeat(2, var(--game-dpad-row, 54px))
     / repeat(3, var(--game-dpad-column, 58px));
-  gap: 6px;
+  gap: 8px;
 }
 
 .maze-direction {
@@ -256,7 +256,10 @@
   .maze-controls { gap: 8px; padding-inline: 0; }
   .maze-dpad {
     grid-template: repeat(2, 46px) / repeat(3, 48px);
-    gap: 4px;
+    gap: 6px;
+  }
+  .maze-direction {
+    min-width: 0;
   }
   .maze-controls > p { max-width: 118px; font-size: 8px; }
 }

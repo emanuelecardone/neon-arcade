@@ -209,7 +209,7 @@
   grid-template:
     repeat(2, var(--game-dpad-row, 54px))
     / repeat(3, var(--game-dpad-column, 58px));
-  gap: 6px;
+  gap: 8px;
 }
 
 .pacman-direction {
@@ -284,7 +284,11 @@
     grid-template:
       repeat(2, var(--game-dpad-row, 46px))
       / repeat(3, var(--game-dpad-column, 48px));
-    gap: 4px;
+    gap: 6px;
+  }
+
+  .pacman-direction {
+    min-width: 0;
   }
 
   .pacman-controls > p {
