@@ -1,0 +1,240 @@
+:host {
+  display: block;
+  width: min(100%, 960px);
+  margin: 10px auto 0;
+}
+
+.run-gun-game {
+  --run-panel: rgb(16 24 37 / 88%);
+  --run-border: rgb(148 163 184 / 13%);
+  --run-text: #e7edf5;
+  --run-muted: #91a0b4;
+  --run-accent: #fb7185;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--run-border);
+  border-radius: 20px;
+  background: var(--run-panel);
+}
+
+.run-gun-light {
+  --run-panel: rgb(211 217 223 / 94%);
+  --run-border: rgb(30 41 59 / 19%);
+  --run-text: #172434;
+  --run-muted: #35465a;
+  --run-accent: #a02648;
+}
+
+.run-gun-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.run-gun-eyebrow,
+.run-gun-stats span,
+.run-gun-status,
+.run-gun-hint,
+.run-gun-key-hint {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.1em;
+}
+
+.run-gun-eyebrow {
+  margin: 0;
+  color: var(--run-accent);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.run-gun-header h2 {
+  margin: 6px 0 0;
+  color: var(--run-text);
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.run-gun-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 72px;
+  margin-bottom: 14px;
+  border: 1px solid var(--run-border);
+  border-radius: 13px;
+}
+
+.run-gun-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+}
+
+.run-gun-stats span {
+  color: var(--run-muted);
+  font-size: 9px;
+}
+
+.run-gun-stats strong {
+  color: var(--run-text);
+  font-size: 17px;
+}
+
+.run-gun-scene {
+  position: relative;
+  height: clamp(320px, 42vw, 460px);
+  overflow: hidden;
+  border: 1px solid var(--run-border);
+  border-radius: 14px;
+  background: #07101b;
+}
+
+.run-gun-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.run-gun-canvas:focus-visible {
+  outline: 2px solid var(--run-accent);
+  outline-offset: -3px;
+}
+
+.run-gun-status {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(226 232 240 / 75%);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.run-gun-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.run-gun-live > span {
+  background: #4ade80;
+}
+
+.run-gun-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px 22px;
+  background: rgb(5 11 19 / 78%);
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.run-gun-overlay-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid rgb(251 113 133 / 35%);
+  border-radius: 15px;
+  background: rgb(251 113 133 / 12%);
+  color: #fb7185;
+  font-size: 25px;
+}
+
+.run-gun-over-icon {
+  background: rgb(127 29 29 / 25%);
+}
+
+.run-gun-overlay h3 {
+  margin: 8px 0 7px;
+  font-size: clamp(23px, 4vw, 31px);
+}
+
+.run-gun-overlay > p:not(.run-gun-eyebrow) {
+  max-width: 430px;
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.run-gun-hint {
+  margin-top: 16px;
+  color: #a8b5c5;
+  font-size: 9px;
+}
+
+.run-gun-controls {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 10px 0;
+  touch-action: none;
+}
+
+.run-gun-move {
+  display: flex;
+  gap: 10px;
+}
+
+.run-gun-controls button {
+  display: inline-flex;
+  min-width: 62px;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--run-border);
+  border-radius: 14px;
+  background: rgb(148 163 184 / 8%);
+  color: var(--run-text);
+  font: inherit;
+  font-size: 22px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.run-gun-controls button:active {
+  border-color: var(--run-accent);
+}
+
+.run-gun-controls .run-gun-fire {
+  min-width: 122px;
+  border-color: rgb(251 113 133 / 55%);
+  background: rgb(190 24 93 / 65%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.run-gun-key-hint {
+  margin: 14px 0 0;
+  color: var(--run-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .run-gun-game { padding: 14px; }
+  .run-gun-stats > div { padding: 0 8px; }
+  .run-gun-scene {
+    height: min(55dvh, 430px);
+    min-height: 300px;
+  }
+}

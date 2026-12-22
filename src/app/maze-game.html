@@ -1,0 +1,77 @@
+<section class="maze-game" [class.maze-light]="theme() === 'light'">
+  <header class="maze-header">
+    <div>
+      <p class="maze-eyebrow">{{ copy().eyebrow }}</p>
+      <h2>{{ copy().title }}</h2>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().back" (clicked)="back.emit()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </header>
+
+  <div class="maze-stats">
+    <div><span>{{ copy().level }}</span><strong>{{ currentLevel() }} / 50</strong></div>
+    <div><span>{{ copy().moves }}</span><strong>{{ moves() }}</strong></div>
+    <div><span>{{ copy().unlocked }}</span><strong>{{ highestLevel() }} / 50</strong></div>
+  </div>
+
+  <div class="maze-scene">
+    <canvas
+      #canvas
+      class="maze-canvas"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="copy().canvasLabel"
+      [attr.aria-keyshortcuts]="'W A S D ArrowUp ArrowDown ArrowLeft ArrowRight'"
+    ></canvas>
+
+    <div class="maze-status" [class.maze-live]="phase() === 'playing'">
+      <span></span>{{ copy()[phase()] }}
+    </div>
+
+    @if (phase() !== 'playing') {
+      <div class="maze-overlay">
+        @if (phase() === 'ready') {
+          <div class="maze-overlay-icon"><app-icon name="maze" /></div>
+          <p class="maze-eyebrow">{{ copy().ready }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p>{{ copy().readyText }}</p>
+          <app-button (clicked)="startLevel()">
+            {{ copy().start }} <app-icon name="arrow" />
+          </app-button>
+        } @else if (phase() === 'cleared') {
+          <div class="maze-overlay-icon"><app-icon name="check" /></div>
+          <p class="maze-eyebrow">{{ copy().cleared }}</p>
+          <h3>{{ copy().clearedTitle }}</h3>
+          <p>{{ copy().clearedText }}</p>
+          <app-button (clicked)="nextLevel()">
+            {{ copy().next }} <app-icon name="arrow" />
+          </app-button>
+        } @else {
+          <div class="maze-overlay-icon"><app-icon name="trophy" /></div>
+          <p class="maze-eyebrow">{{ copy().complete }}</p>
+          <h3>{{ copy().completeTitle }}</h3>
+          <p>{{ copy().completeText }}</p>
+          <app-button (clicked)="restart()">
+            {{ copy().restart }} <app-icon name="refresh" />
+          </app-button>
+        }
+        <span class="maze-hint">{{ touchInput ? copy().touchHint : copy().keyHint }}</span>
+      </div>
+    }
+  </div>
+
+  @if (phase() === 'playing' && touchInput) {
+    <div class="maze-controls" role="group" [attr.aria-label]="copy().controlsLabel">
+      <div class="maze-dpad">
+        <button type="button" class="maze-direction maze-up" [attr.aria-label]="copy().up" (pointerdown)="moveWithTouch('up', $event)">↑</button>
+        <button type="button" class="maze-direction maze-left" [attr.aria-label]="copy().left" (pointerdown)="moveWithTouch('left', $event)">←</button>
+        <button type="button" class="maze-direction maze-down" [attr.aria-label]="copy().down" (pointerdown)="moveWithTouch('down', $event)">↓</button>
+        <button type="button" class="maze-direction maze-right" [attr.aria-label]="copy().right" (pointerdown)="moveWithTouch('right', $event)">→</button>
+      </div>
+      <p>{{ copy().touchHint }}</p>
+    </div>
+  } @else if (phase() === 'playing') {
+    <p class="maze-key-hint">{{ copy().keyHint }}</p>
+  }
+</section>

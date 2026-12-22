@@ -1,0 +1,82 @@
+<section class="runner-game" [class.runner-light]="theme() === 'light'">
+  <header class="runner-header">
+    <div>
+      <p class="runner-eyebrow">{{ copy().eyebrow }}</p>
+      <h2>{{ copy().title }}</h2>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().back" (clicked)="back.emit()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </header>
+
+  <div class="runner-stats">
+    <div class="runner-stat">
+      <span>{{ copy().distance }}</span>
+      <strong>{{ distance() }}<small> m</small></strong>
+    </div>
+    <div class="runner-stat">
+      <span>{{ copy().best }}</span>
+      <strong>{{ bestDistance() }}<small> m</small></strong>
+    </div>
+    <div class="runner-actions">
+      @if (phase() === 'running') {
+        @if (mobileInput) {
+          <app-button variant="fire" [ariaLabel]="copy().jump" (clicked)="jump()">
+            <app-icon name="arrow" /><span>{{ copy().jump }}</span>
+          </app-button>
+        } @else {
+          <span class="runner-key-hint">{{ copy().keyboardHint }}</span>
+        }
+      } @else {
+        <span class="runner-key-hint">{{ mobileInput ? copy().touchHint : copy().keyboardHint }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="runner-scene" [class.runner-active]="phase() === 'running'">
+    <canvas
+      #canvas
+      class="runner-canvas"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="copy().canvasLabel"
+      [attr.aria-keyshortcuts]="'Space'"
+      (pointerdown)="canvas.focus()"
+    ></canvas>
+
+    <div class="runner-state" [class.state-live]="phase() === 'running'">
+      <span></span>{{ copy()[phase()] }}
+    </div>
+
+    @if (phase() !== 'running') {
+      <div class="runner-overlay">
+        @if (phase() === 'ready') {
+          <div class="runner-overlay-icon"><app-icon name="bolt" /></div>
+          <p class="runner-eyebrow">{{ copy().ready }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p>{{ copy().readyText }}</p>
+          <app-button (clicked)="startRun()">
+            {{ copy().start }} <app-icon name="arrow" />
+          </app-button>
+        } @else {
+          <div class="runner-overlay-icon runner-game-over-icon"><app-icon name="refresh" /></div>
+          <p class="runner-eyebrow">{{ copy().over }}</p>
+          <h3>{{ copy().gameOverTitle }}</h3>
+          <p>{{ copy().gameOverText.replace('{distance}', '' + distance()) }}</p>
+          <app-button (clicked)="startRun()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        }
+        <span class="runner-overlay-hint">
+          {{ mobileInput ? copy().touchHint : copy().keyboardHint }}
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (phase() === 'running') {
+    <p class="runner-instructions">
+      {{ mobileInput ? copy().touchHint : copy().keyboardHint }}
+    </p>
+  }
+</section>

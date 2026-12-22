@@ -1,0 +1,108 @@
+<section class="run-gun-game" [class.run-gun-light]="theme() === 'light'">
+  <header class="run-gun-header">
+    <div>
+      <p class="run-gun-eyebrow">{{ copy().eyebrow }}</p>
+      <h2>{{ copy().title }}</h2>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().back" (clicked)="back.emit()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </header>
+
+  <div class="run-gun-stats">
+    <div><span>{{ copy().level }}</span><strong>{{ level() }} / 20</strong></div>
+    <div><span>{{ copy().kills }}</span><strong>{{ kills() }} / {{ targetKillCount() }}</strong></div>
+    <div><span>{{ copy().lives }}</span><strong>{{ lives() }}</strong></div>
+    <div><span>{{ copy().unlocked }}</span><strong>{{ highestLevel() }} / 20</strong></div>
+  </div>
+
+  <div class="run-gun-scene">
+    <canvas
+      #canvas
+      class="run-gun-canvas"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="copy().canvasLabel"
+      [attr.aria-keyshortcuts]="'A D ArrowLeft ArrowRight Space'"
+    ></canvas>
+
+    <div class="run-gun-status" [class.run-gun-live]="phase() === 'playing'">
+      <span></span>{{ copy()[phase()] }}
+    </div>
+
+    @if (phase() !== 'playing') {
+      <div class="run-gun-overlay">
+        @if (phase() === 'ready') {
+          <div class="run-gun-overlay-icon"><app-icon name="soldier" /></div>
+          <p class="run-gun-eyebrow">{{ copy().ready }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p>{{ copy().readyText }}</p>
+          <app-button (clicked)="startLevel()">
+            {{ copy().start }} <app-icon name="arrow" />
+          </app-button>
+        } @else if (phase() === 'cleared') {
+          <div class="run-gun-overlay-icon"><app-icon name="check" /></div>
+          <p class="run-gun-eyebrow">{{ copy().cleared }}</p>
+          <h3>{{ copy().clearedTitle }}</h3>
+          <p>{{ copy().clearedText }}</p>
+          <app-button (clicked)="nextLevel()">
+            {{ copy().next }} <app-icon name="arrow" />
+          </app-button>
+        } @else if (phase() === 'complete') {
+          <div class="run-gun-overlay-icon"><app-icon name="trophy" /></div>
+          <p class="run-gun-eyebrow">{{ copy().complete }}</p>
+          <h3>{{ copy().completeTitle }}</h3>
+          <p>{{ copy().completeText }}</p>
+          <app-button (clicked)="startCampaign()">
+            {{ copy().restart }} <app-icon name="refresh" />
+          </app-button>
+        } @else {
+          <div class="run-gun-overlay-icon run-gun-over-icon"><app-icon name="refresh" /></div>
+          <p class="run-gun-eyebrow">{{ copy().over }}</p>
+          <h3>{{ copy().overTitle }}</h3>
+          <p>{{ copy().overText.replace('{level}', '' + level()) }}</p>
+          <app-button (clicked)="retryLevel()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        }
+        <span class="run-gun-hint">
+          {{ touchInput ? copy().touch : copy().move + ' · ' + copy().fire }}
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (phase() === 'playing' && touchInput) {
+    <div class="run-gun-controls" [attr.aria-label]="copy().touch">
+      <div class="run-gun-move">
+        <button
+          type="button"
+          [attr.aria-label]="copy().left"
+          (pointerdown)="onControlDown('left', $event)"
+          (pointerup)="onControlUp('left')"
+          (pointercancel)="onControlUp('left')"
+          (lostpointercapture)="onControlUp('left')"
+        >←</button>
+        <button
+          type="button"
+          [attr.aria-label]="copy().right"
+          (pointerdown)="onControlDown('right', $event)"
+          (pointerup)="onControlUp('right')"
+          (pointercancel)="onControlUp('right')"
+          (lostpointercapture)="onControlUp('right')"
+        >→</button>
+      </div>
+      <button
+        type="button"
+        class="run-gun-fire"
+        [attr.aria-label]="copy().fireLabel"
+        (pointerdown)="onControlDown('fire', $event)"
+        (pointerup)="onControlUp('fire')"
+        (pointercancel)="onControlUp('fire')"
+        (lostpointercapture)="onControlUp('fire')"
+      ><app-icon name="bolt" /><span>{{ copy().fireLabel }}</span></button>
+    </div>
+  } @else if (phase() === 'playing') {
+    <p class="run-gun-key-hint">{{ copy().move }} · {{ copy().fire }}</p>
+  }
+</section>

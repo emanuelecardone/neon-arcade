@@ -1,0 +1,115 @@
+<section class="space-invaders" [class.invaders-light]="theme() === 'light'">
+  <header class="invaders-header">
+    <div>
+      <p class="invaders-eyebrow">{{ copy().eyebrow }}</p>
+      <h2>{{ copy().title }}</h2>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().back" (clicked)="back.emit()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </header>
+
+  <div class="invaders-stats">
+    <div class="invader-stat">
+      <span>{{ copy().score }}</span>
+      <strong>{{ score() }}</strong>
+    </div>
+    <div class="invader-stat">
+      <span>{{ copy().lives }}</span>
+      <strong>{{ lives() }}</strong>
+    </div>
+    <div class="invader-stat">
+      <span>{{ copy().wave }}</span>
+      <strong>{{ wave() }}</strong>
+    </div>
+    <div class="invader-stat">
+      <span>{{ copy().best }}</span>
+      <strong>{{ bestScore() }}</strong>
+    </div>
+  </div>
+
+  <div class="invaders-arena">
+    <canvas
+      #canvas
+      class="invaders-canvas"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="copy().canvasLabel"
+      [attr.aria-keyshortcuts]="'ArrowLeft ArrowRight A D Space'"
+      (pointerdown)="canvas.focus()"
+    ></canvas>
+
+    <div class="invaders-status" [class.invaders-live]="phase() === 'playing'">
+      <span></span>{{ copy()[phase()] }}
+    </div>
+
+    @if (phase() !== 'playing') {
+      <div class="invaders-overlay">
+        @if (phase() === 'ready') {
+          <div class="invaders-overlay-icon"><app-icon name="alien" /></div>
+          <p class="invaders-eyebrow">{{ copy().ready }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p>{{ copy().readyText }}</p>
+          <app-button (clicked)="startGame()">
+            {{ copy().start }} <app-icon name="arrow" />
+          </app-button>
+        } @else if (phase() === 'cleared') {
+          <div class="invaders-overlay-icon"><app-icon name="check" /></div>
+          <p class="invaders-eyebrow">{{ copy().cleared }}</p>
+          <h3>{{ copy().clearedTitle }}</h3>
+          <p>{{ copy().clearedText }}</p>
+          <app-button (clicked)="startNextWave()">
+            {{ copy().nextWave }} <app-icon name="arrow" />
+          </app-button>
+        } @else {
+          <div class="invaders-overlay-icon invaders-over-icon"><app-icon name="refresh" /></div>
+          <p class="invaders-eyebrow">{{ copy().over }}</p>
+          <h3>{{ copy().overTitle }}</h3>
+          <p>{{ copy().overText.replace('{score}', '' + score()) }}</p>
+          <app-button (clicked)="startGame()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        }
+        <span class="invaders-hint">
+          {{ touchInput ? copy().touch : copy().move + ' · ' + copy().fire }}
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (phase() === 'playing' && touchInput) {
+    <div class="invaders-touch-controls" [attr.aria-label]="copy().touch">
+      <div class="invaders-move-controls">
+        <button
+          type="button"
+          class="invader-control"
+          [attr.aria-label]="copy().moveLeft"
+          (pointerdown)="onControlDown('left', $event)"
+          (pointerup)="onControlUp('left')"
+          (pointercancel)="onControlUp('left')"
+          (lostpointercapture)="onControlUp('left')"
+        >‹</button>
+        <button
+          type="button"
+          class="invader-control"
+          [attr.aria-label]="copy().moveRight"
+          (pointerdown)="onControlDown('right', $event)"
+          (pointerup)="onControlUp('right')"
+          (pointercancel)="onControlUp('right')"
+          (lostpointercapture)="onControlUp('right')"
+        >›</button>
+      </div>
+      <button
+        type="button"
+        class="invader-control invader-fire-control"
+        [attr.aria-label]="copy().fireLabel"
+        (pointerdown)="onControlDown('fire', $event)"
+        (pointerup)="onControlUp('fire')"
+        (pointercancel)="onControlUp('fire')"
+        (lostpointercapture)="onControlUp('fire')"
+      ><app-icon name="bolt" /><span>{{ copy().fireLabel }}</span></button>
+    </div>
+  } @else if (phase() === 'playing') {
+    <p class="invaders-keyboard-hint">{{ copy().move }} · {{ copy().fire }}</p>
+  }
+</section>

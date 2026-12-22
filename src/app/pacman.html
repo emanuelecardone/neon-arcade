@@ -1,0 +1,123 @@
+<section class="pacman-game" [class.pacman-light]="theme() === 'light'">
+  <header class="pacman-header">
+    <div>
+      <p class="pacman-eyebrow">{{ copy().eyebrow }}</p>
+      <h2>{{ copy().title }}</h2>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().back" (clicked)="back.emit()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </header>
+
+  <div class="pacman-stats">
+    <div class="pacman-stat">
+      <span>{{ copy().score }}</span>
+      <strong>{{ score() }}</strong>
+    </div>
+    <div class="pacman-stat">
+      <span>{{ copy().dots }}</span>
+      <strong>{{ dotsLeft() }}</strong>
+    </div>
+    <div class="pacman-stat">
+      <span>{{ copy().lives }}</span>
+      <strong>{{ lives() }}</strong>
+    </div>
+    <div class="pacman-stat">
+      <span>{{ copy().best }}</span>
+      <strong>{{ bestScore() }}</strong>
+    </div>
+  </div>
+
+  <div class="pacman-scene">
+    <canvas
+      #canvas
+      class="pacman-canvas"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="copy().canvasLabel"
+      [attr.aria-keyshortcuts]="'ArrowUp ArrowDown ArrowLeft ArrowRight W A S D'"
+      (pointerdown)="canvas.focus()"
+    ></canvas>
+
+    <div class="pacman-status" [class.pacman-live]="phase() === 'playing'">
+      <span></span>{{ copy()[phase()] }}
+    </div>
+
+    @if (phase() !== 'playing') {
+      <div class="pacman-overlay">
+        @if (phase() === 'ready') {
+          <div class="pacman-overlay-icon"><app-icon name="pacman" /></div>
+          <p class="pacman-eyebrow">{{ copy().ready }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p>{{ copy().readyText }}</p>
+          <app-button (clicked)="startGame()">
+            {{ copy().start }} <app-icon name="arrow" />
+          </app-button>
+        } @else if (phase() === 'won') {
+          <div class="pacman-overlay-icon"><app-icon name="check" /></div>
+          <p class="pacman-eyebrow">{{ copy().won }}</p>
+          <h3>{{ copy().wonTitle }}</h3>
+          <p>{{ copy().wonText }}</p>
+          <app-button (clicked)="startGame()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        } @else {
+          <div class="pacman-overlay-icon pacman-over-icon"><app-icon name="refresh" /></div>
+          <p class="pacman-eyebrow">{{ copy().over }}</p>
+          <h3>{{ copy().overTitle }}</h3>
+          <p>{{ copy().overText.replace('{score}', '' + score()) }}</p>
+          <app-button (clicked)="startGame()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        }
+        <span class="pacman-hint">{{ touchInput ? copy().touchHint : copy().keyHint }}</span>
+      </div>
+    }
+  </div>
+
+  @if (phase() === 'playing' && touchInput) {
+    <div class="pacman-controls" role="group" [attr.aria-label]="copy().controlsLabel">
+      <div class="pacman-dpad">
+        <button
+          type="button"
+          class="pacman-direction pacman-up"
+          [attr.aria-label]="copy().moveUp"
+          (pointerdown)="onDirectionDown('up', $event)"
+          (pointerup)="onDirectionUp('up')"
+          (pointercancel)="onDirectionUp('up')"
+          (lostpointercapture)="onDirectionUp('up')"
+        >↑</button>
+        <button
+          type="button"
+          class="pacman-direction pacman-left"
+          [attr.aria-label]="copy().moveLeft"
+          (pointerdown)="onDirectionDown('left', $event)"
+          (pointerup)="onDirectionUp('left')"
+          (pointercancel)="onDirectionUp('left')"
+          (lostpointercapture)="onDirectionUp('left')"
+        >←</button>
+        <button
+          type="button"
+          class="pacman-direction pacman-down"
+          [attr.aria-label]="copy().moveDown"
+          (pointerdown)="onDirectionDown('down', $event)"
+          (pointerup)="onDirectionUp('down')"
+          (pointercancel)="onDirectionUp('down')"
+          (lostpointercapture)="onDirectionUp('down')"
+        >↓</button>
+        <button
+          type="button"
+          class="pacman-direction pacman-right"
+          [attr.aria-label]="copy().moveRight"
+          (pointerdown)="onDirectionDown('right', $event)"
+          (pointerup)="onDirectionUp('right')"
+          (pointercancel)="onDirectionUp('right')"
+          (lostpointercapture)="onDirectionUp('right')"
+        >→</button>
+      </div>
+      <p>{{ copy().touchHint }}</p>
+    </div>
+  } @else if (phase() === 'playing') {
+    <p class="pacman-key-hint">{{ copy().keyHint }}</p>
+  }
+</section>

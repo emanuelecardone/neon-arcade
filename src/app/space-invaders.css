@@ -1,0 +1,262 @@
+:host {
+  display: block;
+  width: min(100%, 960px);
+  margin: 10px auto 0;
+}
+
+.space-invaders {
+  --invaders-panel: rgb(16 24 37 / 88%);
+  --invaders-border: rgb(148 163 184 / 13%);
+  --invaders-text: #e7edf5;
+  --invaders-muted: #91a0b4;
+  --invaders-accent: #67e8f9;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--invaders-border);
+  border-radius: 20px;
+  background: var(--invaders-panel);
+}
+
+.invaders-light {
+  --invaders-panel: rgb(211 217 223 / 94%);
+  --invaders-border: rgb(30 41 59 / 19%);
+  --invaders-text: #172434;
+  --invaders-muted: #35465a;
+  --invaders-accent: #005c6b;
+}
+
+.invaders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.invaders-eyebrow,
+.invader-stat > span,
+.invaders-status,
+.invaders-hint,
+.invaders-keyboard-hint {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.1em;
+}
+
+.invaders-eyebrow {
+  margin: 0;
+  color: var(--invaders-accent);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.invaders-header h2 {
+  margin: 6px 0 0;
+  color: var(--invaders-text);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.invaders-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 78px;
+  margin-bottom: 14px;
+  border: 1px solid var(--invaders-border);
+  border-radius: 13px;
+  background: rgb(148 163 184 / 3%);
+}
+
+.invader-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 18px;
+}
+
+.invader-stat > span {
+  color: var(--invaders-muted);
+  font-size: 9px;
+}
+
+.invader-stat strong {
+  color: var(--invaders-text);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.invaders-arena {
+  position: relative;
+  height: clamp(320px, 43vw, 500px);
+  overflow: hidden;
+  border: 1px solid var(--invaders-border);
+  border-radius: 14px;
+  background: #08111d;
+}
+
+.invaders-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.invaders-canvas:focus-visible {
+  outline: 2px solid var(--invaders-accent);
+  outline-offset: -3px;
+}
+
+.invaders-status {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(226 232 240 / 75%);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.invaders-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.invaders-live > span {
+  background: #4ade80;
+  box-shadow: 0 0 9px rgb(74 222 128 / 70%);
+  animation: invader-pulse 1.2s infinite;
+}
+
+.invaders-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px 22px;
+  background: rgb(5 11 19 / 78%);
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.invaders-overlay-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid rgb(103 232 249 / 35%);
+  border-radius: 15px;
+  background: rgb(34 211 238 / 12%);
+  color: #67e8f9;
+  font-size: 25px;
+}
+
+.invaders-over-icon {
+  border-color: rgb(251 113 133 / 35%);
+  background: rgb(251 113 133 / 12%);
+  color: #fb7185;
+}
+
+.invaders-overlay h3 {
+  margin: 8px 0 7px;
+  font-size: clamp(23px, 4vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.invaders-overlay > p:not(.invaders-eyebrow) {
+  max-width: 440px;
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.invaders-hint {
+  margin-top: 16px;
+  color: #a8b5c5;
+  font-size: 9px;
+}
+
+.invaders-touch-controls {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 10px 0;
+  touch-action: none;
+}
+
+.invaders-move-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.invader-control {
+  display: inline-flex;
+  min-width: 64px;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--invaders-border);
+  border-radius: 15px;
+  background: rgb(148 163 184 / 8%);
+  color: var(--invaders-text);
+  font: inherit;
+  font-size: 30px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.invader-control:active {
+  border-color: var(--invaders-accent);
+  background: rgb(34 211 238 / 16%);
+}
+
+.invader-fire-control {
+  min-width: 128px;
+  border-color: rgb(251 113 133 / 55%);
+  background: rgb(190 24 93 / 65%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.invaders-keyboard-hint {
+  margin: 14px 0 0;
+  color: var(--invaders-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+@keyframes invader-pulse {
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 640px) {
+  .space-invaders {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .invader-stat {
+    padding: 0 10px;
+  }
+
+  .invaders-arena {
+    height: min(55dvh, 430px);
+    min-height: 300px;
+  }
+}

@@ -1,0 +1,268 @@
+:host {
+  display: block;
+  width: min(100%, 960px);
+  margin: 10px auto 0;
+}
+
+.runner-game {
+  --runner-panel: rgb(16 24 37 / 88%);
+  --runner-border: rgb(148 163 184 / 13%);
+  --runner-text: #e7edf5;
+  --runner-muted: #91a0b4;
+  --runner-accent: #67e8f9;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--runner-border);
+  border-radius: 20px;
+  background: var(--runner-panel);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 17%);
+}
+
+.runner-light {
+  --runner-panel: rgb(211 217 223 / 94%);
+  --runner-border: rgb(30 41 59 / 19%);
+  --runner-text: #172434;
+  --runner-muted: #35465a;
+  --runner-accent: #005c6b;
+}
+
+.runner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.runner-eyebrow,
+.runner-stat > span,
+.runner-key-hint,
+.runner-state,
+.runner-overlay-hint {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.1em;
+}
+
+.runner-eyebrow {
+  margin: 0;
+  color: var(--runner-accent);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.runner-header h2 {
+  margin: 6px 0 0;
+  color: var(--runner-text);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.runner-stats {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 14px;
+  border: 1px solid var(--runner-border);
+  border-radius: 13px;
+  background: rgb(148 163 184 / 3%);
+}
+
+.runner-stat {
+  display: flex;
+  min-width: 125px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 18px;
+  border-right: 1px solid var(--runner-border);
+}
+
+.runner-stat > span {
+  color: var(--runner-muted);
+  font-size: 9px;
+}
+
+.runner-stat strong {
+  color: var(--runner-text);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.runner-stat small {
+  color: var(--runner-muted);
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.runner-actions {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 15px;
+}
+
+.runner-key-hint {
+  color: var(--runner-muted);
+  font-size: 9px;
+  text-align: right;
+}
+
+.runner-scene {
+  position: relative;
+  height: clamp(320px, 43vw, 430px);
+  overflow: hidden;
+  border: 1px solid var(--runner-border);
+  border-radius: 14px;
+  background: #0a111c;
+}
+
+.runner-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.runner-canvas:focus-visible {
+  outline: 2px solid var(--runner-accent);
+  outline-offset: -3px;
+}
+
+.runner-state {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(226 232 240 / 75%);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.runner-state > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.state-live > span {
+  background: #4ade80;
+  box-shadow: 0 0 9px rgb(74 222 128 / 70%);
+  animation: runner-pulse 1.2s infinite;
+}
+
+.runner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px 22px;
+  background: rgb(5 11 19 / 72%);
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.runner-overlay-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid rgb(103 232 249 / 35%);
+  border-radius: 15px;
+  background: rgb(34 211 238 / 12%);
+  color: #67e8f9;
+  font-size: 25px;
+}
+
+.runner-game-over-icon {
+  border-color: rgb(251 113 133 / 35%);
+  background: rgb(251 113 133 / 12%);
+  color: #fb7185;
+}
+
+.runner-overlay h3 {
+  margin: 8px 0 7px;
+  font-size: clamp(23px, 4vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.runner-overlay > p:not(.runner-eyebrow) {
+  max-width: 440px;
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.runner-overlay-hint {
+  margin-top: 16px;
+  color: #a8b5c5;
+  font-size: 9px;
+}
+
+.runner-instructions {
+  margin: 14px 0 0;
+  color: var(--runner-muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+@keyframes runner-pulse {
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 640px) {
+  .runner-game {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .runner-header h2 {
+    font-size: 21px;
+  }
+
+  .runner-stats {
+    min-height: 70px;
+  }
+
+  .runner-stat {
+    min-width: 82px;
+    padding: 0 11px;
+  }
+
+  .runner-stat > span,
+  .runner-key-hint {
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .runner-actions {
+    padding: 0 7px;
+  }
+
+  .runner-actions app-button {
+    flex: 0 0 auto;
+  }
+
+  .runner-scene {
+    height: min(48dvh, 390px);
+    min-height: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner-state > span {
+    animation: none;
+  }
+}

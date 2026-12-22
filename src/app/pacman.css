@@ -1,0 +1,286 @@
+:host {
+  display: block;
+  width: min(100%, 960px);
+  margin: 10px auto 0;
+}
+
+.pacman-game {
+  --pacman-panel: rgb(16 24 37 / 88%);
+  --pacman-border: rgb(148 163 184 / 13%);
+  --pacman-text: #e7edf5;
+  --pacman-muted: #91a0b4;
+  --pacman-accent: #facc15;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--pacman-border);
+  border-radius: 20px;
+  background: var(--pacman-panel);
+}
+
+.pacman-light {
+  --pacman-panel: rgb(211 217 223 / 94%);
+  --pacman-border: rgb(30 41 59 / 19%);
+  --pacman-text: #172434;
+  --pacman-muted: #35465a;
+  --pacman-accent: #8a4b08;
+}
+
+.pacman-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pacman-eyebrow,
+.pacman-stat > span,
+.pacman-status,
+.pacman-hint,
+.pacman-key-hint,
+.pacman-controls > p {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.1em;
+}
+
+.pacman-eyebrow {
+  margin: 0;
+  color: var(--pacman-accent);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.pacman-header h2 {
+  margin: 6px 0 0;
+  color: var(--pacman-text);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.pacman-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 78px;
+  margin-bottom: 14px;
+  border: 1px solid var(--pacman-border);
+  border-radius: 13px;
+  background: rgb(148 163 184 / 3%);
+}
+
+.pacman-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 18px;
+}
+
+.pacman-stat > span {
+  color: var(--pacman-muted);
+  font-size: 9px;
+}
+
+.pacman-stat strong {
+  color: var(--pacman-text);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.pacman-scene {
+  position: relative;
+  height: clamp(340px, 45vw, 520px);
+  overflow: hidden;
+  border: 1px solid var(--pacman-border);
+  border-radius: 14px;
+  background: #07101b;
+}
+
+.pacman-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.pacman-canvas:focus-visible {
+  outline: 2px solid var(--pacman-accent);
+  outline-offset: -3px;
+}
+
+.pacman-status {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(226 232 240 / 75%);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.pacman-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.pacman-live > span {
+  background: #4ade80;
+}
+
+.pacman-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px 22px;
+  background: rgb(5 11 19 / 78%);
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.pacman-overlay-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid rgb(250 204 21 / 38%);
+  border-radius: 15px;
+  background: rgb(250 204 21 / 12%);
+  color: #facc15;
+  font-size: 25px;
+}
+
+.pacman-over-icon {
+  border-color: rgb(251 113 133 / 35%);
+  background: rgb(251 113 133 / 12%);
+  color: #fb7185;
+}
+
+.pacman-overlay h3 {
+  margin: 8px 0 7px;
+  font-size: clamp(23px, 4vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.pacman-overlay > p:not(.pacman-eyebrow) {
+  max-width: 440px;
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.pacman-hint {
+  margin-top: 16px;
+  color: #a8b5c5;
+  font-size: 9px;
+}
+
+.pacman-controls {
+  display: flex;
+  min-height: 130px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 10px 0;
+  touch-action: none;
+}
+
+.pacman-dpad {
+  display: grid;
+  grid-template: repeat(2, 54px) / repeat(3, 58px);
+  gap: 6px;
+}
+
+.pacman-direction {
+  display: grid;
+  min-width: 52px;
+  min-height: 48px;
+  place-items: center;
+  border: 1px solid var(--pacman-border);
+  border-radius: 14px;
+  background: rgb(148 163 184 / 8%);
+  color: var(--pacman-text);
+  font: inherit;
+  font-size: 22px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.pacman-direction:active {
+  border-color: var(--pacman-accent);
+  background: rgb(250 204 21 / 16%);
+}
+
+.pacman-up {
+  grid-area: 1 / 2;
+}
+
+.pacman-left {
+  grid-area: 2 / 1;
+}
+
+.pacman-down {
+  grid-area: 2 / 2;
+}
+
+.pacman-right {
+  grid-area: 2 / 3;
+}
+
+.pacman-controls > p {
+  max-width: 180px;
+  color: var(--pacman-muted);
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.pacman-key-hint {
+  margin: 14px 0 0;
+  color: var(--pacman-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pacman-game {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .pacman-stat {
+    padding: 0 9px;
+  }
+
+  .pacman-scene {
+    height: min(55dvh, 430px);
+    min-height: 300px;
+  }
+
+  .pacman-controls {
+    min-height: 118px;
+    gap: 8px;
+    padding-inline: 0;
+  }
+
+  .pacman-dpad {
+    grid-template: repeat(2, 46px) / repeat(3, 48px);
+    gap: 4px;
+  }
+
+  .pacman-controls > p {
+    max-width: 118px;
+    font-size: 8px;
+  }
+}
