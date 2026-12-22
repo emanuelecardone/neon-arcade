@@ -69,7 +69,7 @@ const translations = {
     menuSubtitle: 'Pick a simulation and jump straight into the action.',
     availableGames: 'Available games',
     backToMenu: 'All games',
-    shootingBadge: 'TARGET PRACTICE · 100 LEVELS',
+    shootingBadge: '100 LEVELS',
     shootingDescription:
       'Track moving targets, beat the clock, and unlock a full campaign of 100 levels.',
     runnerBadge: 'ENDLESS RUNNER',
