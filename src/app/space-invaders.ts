@@ -92,6 +92,8 @@ const invadersCopy = {
   },
 } as const;
 
+const alienSpeedReferenceWidth = 900;
+
 @Component({
   imports: [GameButtonComponent, GameIconComponent],
   selector: 'app-space-invaders',
@@ -288,8 +290,15 @@ export class SpaceInvadersComponent {
 
     const leftEdge = Math.min(...livingAliens.map((alien) => alien.x)) - 14;
     const rightEdge = Math.max(...livingAliens.map((alien) => alien.x)) + 14;
-    const nextLeft = leftEdge + this.alienDirection * this.alienSpeed * delta;
-    const nextRight = rightEdge + this.alienDirection * this.alienSpeed * delta;
+    const horizontalRange = width - 36 - (rightEdge - leftEdge);
+    const referenceRange =
+      alienSpeedReferenceWidth -
+      36 -
+      ((rightEdge - leftEdge) * alienSpeedReferenceWidth) / width;
+    const speed =
+      this.alienSpeed * Math.max(0, horizontalRange) / Math.max(1, referenceRange);
+    const nextLeft = leftEdge + this.alienDirection * speed * delta;
+    const nextRight = rightEdge + this.alienDirection * speed * delta;
 
     if (nextLeft < 18 || nextRight > width - 18) {
       this.alienDirection *= -1;
@@ -300,7 +309,7 @@ export class SpaceInvadersComponent {
     }
 
     for (const alien of livingAliens) {
-      alien.x += this.alienDirection * this.alienSpeed * delta;
+      alien.x += this.alienDirection * speed * delta;
     }
   }
 
