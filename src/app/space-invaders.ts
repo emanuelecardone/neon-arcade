@@ -93,7 +93,6 @@ const invadersCopy = {
 } as const;
 
 const alienSpeedReferenceWidth = 900;
-const maxAlienDescents = 2;
 
 @Component({
   imports: [GameButtonComponent, GameIconComponent],
@@ -128,7 +127,6 @@ export class SpaceInvadersComponent {
   private playerX = 0;
   private alienDirection = 1;
   private alienSpeed = 34;
-  private alienDescents = 0;
   private playerFireCooldown = 0;
   private enemyFireCooldown = 1;
   private playerHitCooldown = 0;
@@ -159,7 +157,6 @@ export class SpaceInvadersComponent {
     this.playerX = width / 2;
     this.alienDirection = 1;
     this.alienSpeed = 34 + (this.wave() - 1) * 9;
-    this.alienDescents = 0;
     this.playerFireCooldown = 0;
     this.enemyFireCooldown = 1;
     this.playerHitCooldown = 0;
@@ -252,9 +249,6 @@ export class SpaceInvadersComponent {
     }
 
     this.moveAliens(delta, width);
-    if (this.phase() !== 'playing') {
-      return;
-    }
 
     this.enemyFireCooldown -= delta;
     if (this.enemyFireCooldown <= 0 && this.aliens.length > 0) {
@@ -299,11 +293,8 @@ export class SpaceInvadersComponent {
     const rightEdge = Math.max(...livingAliens.map((alien) => alien.x)) + 14;
     const horizontalRange = width - 36 - (rightEdge - leftEdge);
     const referenceRange =
-      alienSpeedReferenceWidth -
-      36 -
-      ((rightEdge - leftEdge) * alienSpeedReferenceWidth) / width;
-    const speed =
-      this.alienSpeed * Math.max(0, horizontalRange) / Math.max(1, referenceRange);
+      alienSpeedReferenceWidth - 36 - ((rightEdge - leftEdge) * alienSpeedReferenceWidth) / width;
+    const speed = (this.alienSpeed * Math.max(0, horizontalRange)) / Math.max(1, referenceRange);
     const nextLeft = leftEdge + this.alienDirection * speed * delta;
     const nextRight = rightEdge + this.alienDirection * speed * delta;
 
@@ -311,10 +302,6 @@ export class SpaceInvadersComponent {
       this.alienDirection *= -1;
       for (const alien of livingAliens) {
         alien.y += 15;
-      }
-      this.alienDescents += 1;
-      if (this.alienDescents >= maxAlienDescents) {
-        this.endGame();
       }
       return;
     }
@@ -473,11 +460,7 @@ export class SpaceInvadersComponent {
     context.globalAlpha = 1;
   }
 
-  private drawAlien(
-    context: CanvasRenderingContext2D,
-    alien: Alien,
-    light: boolean,
-  ): void {
+  private drawAlien(context: CanvasRenderingContext2D, alien: Alien, light: boolean): void {
     const colors = light
       ? ['#075985', '#6d28d9', '#9f1239', '#166534']
       : ['#67e8f9', '#a78bfa', '#fb7185', '#4ade80'];
@@ -485,19 +468,15 @@ export class SpaceInvadersComponent {
     context.fillStyle = color;
     context.shadowColor = color;
     context.shadowBlur = 9;
-    context.save();
-    context.translate(alien.x, alien.y);
-    context.scale(0.92, 0.92);
-    context.fillRect(-8, -7, 16, 13);
-    context.fillRect(-12, -3, 4, 8);
-    context.fillRect(8, -3, 4, 8);
-    context.fillRect(-6, 6, 4, 5);
-    context.fillRect(2, 6, 4, 5);
+    context.fillRect(alien.x - 8, alien.y - 7, 16, 13);
+    context.fillRect(alien.x - 12, alien.y - 3, 4, 8);
+    context.fillRect(alien.x + 8, alien.y - 3, 4, 8);
+    context.fillRect(alien.x - 6, alien.y + 6, 4, 5);
+    context.fillRect(alien.x + 2, alien.y + 6, 4, 5);
     context.shadowBlur = 0;
     context.fillStyle = light ? '#f8fafc' : '#08111d';
-    context.fillRect(-5, -3, 3, 3);
-    context.fillRect(2, -3, 3, 3);
-    context.restore();
+    context.fillRect(alien.x - 5, alien.y - 3, 3, 3);
+    context.fillRect(alien.x + 2, alien.y - 3, 3, 3);
   }
 
   private endGame(): void {
