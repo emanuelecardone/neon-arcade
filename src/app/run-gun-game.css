@@ -1,7 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
   width: min(100%, 960px);
-  margin: 10px auto 0;
+  margin: 0 auto;
 }
 
 .run-gun-game {
@@ -10,7 +12,11 @@
   --run-text: #e7edf5;
   --run-muted: #91a0b4;
   --run-accent: #fb7185;
-  padding: 22px;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  padding: var(--game-card-padding, 22px);
   overflow: hidden;
   border: 1px solid var(--run-border);
   border-radius: 20px;
@@ -30,7 +36,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: var(--game-header-gap, 18px);
+  flex: 0 0 auto;
 }
 
 .run-gun-eyebrow,
@@ -59,8 +66,9 @@
 .run-gun-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: 72px;
-  margin-bottom: 14px;
+  min-height: var(--game-stat-min-height, 72px);
+  margin-bottom: var(--game-stat-gap, 14px);
+  flex: 0 0 auto;
   border: 1px solid var(--run-border);
   border-radius: 13px;
 }
@@ -85,7 +93,9 @@
 
 .run-gun-scene {
   position: relative;
-  height: clamp(320px, 42vw, 460px);
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
   overflow: hidden;
   border: 1px solid var(--run-border);
   border-radius: 14px;
@@ -178,7 +188,8 @@
 
 .run-gun-controls {
   display: flex;
-  min-height: 92px;
+  flex: 0 0 auto;
+  min-height: var(--game-control-height, 92px);
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -193,8 +204,8 @@
 
 .run-gun-controls button {
   display: inline-flex;
-  min-width: 62px;
-  min-height: 56px;
+  min-width: var(--game-touch-button-width, 62px);
+  min-height: var(--game-touch-button-height, 56px);
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -224,6 +235,7 @@
 }
 
 .run-gun-key-hint {
+  flex: 0 0 auto;
   margin: 14px 0 0;
   color: var(--run-muted);
   font-size: 9px;
@@ -231,10 +243,10 @@
 }
 
 @media (max-width: 640px) {
-  .run-gun-game { padding: 14px; }
+  .run-gun-game { padding: var(--game-card-padding, 14px); }
   .run-gun-stats > div { padding: 0 8px; }
   .run-gun-scene {
-    height: min(55dvh, 430px);
-    min-height: 300px;
+    height: auto;
+    min-height: 0;
   }
 }

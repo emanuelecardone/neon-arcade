@@ -1,7 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
   width: min(100%, 960px);
-  margin: 10px auto 0;
+  margin: 0 auto;
 }
 
 .runner-game {
@@ -10,7 +12,11 @@
   --runner-text: #e7edf5;
   --runner-muted: #91a0b4;
   --runner-accent: #67e8f9;
-  padding: 22px;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  padding: var(--game-card-padding, 22px);
   overflow: hidden;
   border: 1px solid var(--runner-border);
   border-radius: 20px;
@@ -31,7 +37,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: var(--game-header-gap, 18px);
+  flex: 0 0 auto;
 }
 
 .runner-eyebrow,
@@ -60,10 +67,11 @@
 
 .runner-stats {
   display: flex;
-  min-height: 78px;
+  min-height: var(--game-stat-min-height, 78px);
   align-items: center;
   gap: 0;
-  margin-bottom: 14px;
+  margin-bottom: var(--game-stat-gap, 14px);
+  flex: 0 0 auto;
   border: 1px solid var(--runner-border);
   border-radius: 13px;
   background: rgb(148 163 184 / 3%);
@@ -112,7 +120,9 @@
 
 .runner-scene {
   position: relative;
-  height: clamp(320px, 43vw, 430px);
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
   overflow: hidden;
   border: 1px solid var(--runner-border);
   border-radius: 14px;
@@ -210,6 +220,7 @@
 }
 
 .runner-instructions {
+  flex: 0 0 auto;
   margin: 14px 0 0;
   color: var(--runner-muted);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -224,7 +235,7 @@
 
 @media (max-width: 640px) {
   .runner-game {
-    padding: 14px;
+    padding: var(--game-card-padding, 14px);
     border-radius: 16px;
   }
 
@@ -233,7 +244,7 @@
   }
 
   .runner-stats {
-    min-height: 70px;
+    min-height: var(--game-stat-min-height, 70px);
   }
 
   .runner-stat {
@@ -256,8 +267,8 @@
   }
 
   .runner-scene {
-    height: min(48dvh, 390px);
-    min-height: 290px;
+    height: auto;
+    min-height: 0;
   }
 }
 

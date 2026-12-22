@@ -167,6 +167,21 @@ describe('App', () => {
     fixture.destroy();
   });
 
+  it('resets the app scroll when opening a game', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const appShell = compiled.querySelector('.app-shell') as HTMLDivElement;
+    appShell.scrollTop = 240;
+    appShell.scrollLeft = 100;
+    (compiled.querySelector('app-game-card:nth-child(6) button') as HTMLButtonElement).click();
+
+    expect(appShell.scrollTop).toBe(0);
+    expect(appShell.scrollLeft).toBe(0);
+    fixture.destroy();
+  });
+
   it('opens Run & Gun and returns to the game picker', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

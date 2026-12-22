@@ -40,6 +40,54 @@ app-root {
     var(--page);
 }
 
+.app-shell.game-active {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-shell.game-active .topbar {
+  flex: 0 0 78px;
+}
+
+.app-shell.game-active .main-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.app-shell.game-active .main-content > .intro,
+.app-shell.game-active .page-note {
+  display: none;
+}
+
+.app-shell.game-active .mission-card {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+}
+
+.app-shell.game-active .game-board {
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.app-shell.game-active .mission-toolbar,
+.app-shell.game-active .stat-strip,
+.app-shell.game-active .mission-footer {
+  flex: 0 0 auto;
+}
+
 .ambient {
   position: absolute;
   z-index: -1;
@@ -911,6 +959,15 @@ app-root {
     height: 65px;
   }
 
+  .app-shell.game-active .topbar {
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .app-shell.game-active .main-content {
+    padding: 8px 0;
+  }
+
   .connection-status {
     display: none;
   }
@@ -981,6 +1038,11 @@ app-root {
     min-height: 300px;
   }
 
+  .app-shell.game-active .game-board {
+    height: auto;
+    min-height: 0;
+  }
+
   .mission-footer {
     min-height: 42px;
     gap: 10px;
@@ -1010,6 +1072,56 @@ app-root {
 
   .assistant-open .chat-panel {
     height: min(430px, calc(100dvh - 110px));
+  }
+}
+
+@media (max-height: 520px) {
+  .app-shell.game-active {
+    --game-card-padding: 8px;
+    --game-header-gap: 6px;
+    --game-stat-min-height: 50px;
+    --game-stat-gap: 6px;
+    --game-control-height: 84px;
+    --game-dpad-row: 38px;
+    --game-dpad-column: 42px;
+    --game-touch-button-height: 40px;
+    --game-touch-button-width: 44px;
+    --game-joystick-size: 58px;
+  }
+
+  .app-shell.game-active .topbar {
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .app-shell.game-active .main-content {
+    padding: 4px 0;
+  }
+
+  .app-shell.game-active .mission-toolbar {
+    min-height: 58px;
+    padding: 8px 12px;
+  }
+
+  .app-shell.game-active .stat {
+    min-height: 50px;
+    padding: 6px;
+  }
+
+  .app-shell.game-active .mobile-controls {
+    min-height: var(--game-control-height, 68px);
+    gap: 8px;
+    padding: 4px 10px;
+  }
+
+  .app-shell.game-active .joystick {
+    width: var(--game-joystick-size, 58px);
+    height: var(--game-joystick-size, 58px);
+  }
+
+  .app-shell.game-active .mission-footer {
+    min-height: 32px;
+    padding: 0 10px;
   }
 }
 

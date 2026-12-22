@@ -1,7 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
   width: min(100%, 960px);
-  margin: 10px auto 0;
+  margin: 0 auto;
 }
 
 .space-invaders {
@@ -10,7 +12,11 @@
   --invaders-text: #e7edf5;
   --invaders-muted: #91a0b4;
   --invaders-accent: #67e8f9;
-  padding: 22px;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  padding: var(--game-card-padding, 22px);
   overflow: hidden;
   border: 1px solid var(--invaders-border);
   border-radius: 20px;
@@ -30,7 +36,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: var(--game-header-gap, 18px);
+  flex: 0 0 auto;
 }
 
 .invaders-eyebrow,
@@ -60,8 +67,9 @@
 .invaders-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: 78px;
-  margin-bottom: 14px;
+  min-height: var(--game-stat-min-height, 78px);
+  margin-bottom: var(--game-stat-gap, 14px);
+  flex: 0 0 auto;
   border: 1px solid var(--invaders-border);
   border-radius: 13px;
   background: rgb(148 163 184 / 3%);
@@ -89,7 +97,8 @@
 
 .invaders-arena {
   position: relative;
-  height: clamp(320px, 43vw, 500px);
+  min-height: 0;
+  flex: 1 1 0;
   overflow: hidden;
   border: 1px solid var(--invaders-border);
   border-radius: 14px;
@@ -188,7 +197,8 @@
 
 .invaders-touch-controls {
   display: flex;
-  min-height: 92px;
+  flex: 0 0 auto;
+  min-height: var(--game-control-height, 92px);
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -203,8 +213,8 @@
 
 .invader-control {
   display: inline-flex;
-  min-width: 64px;
-  min-height: 58px;
+  min-width: var(--game-touch-button-width, 64px);
+  min-height: var(--game-touch-button-height, 58px);
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -235,6 +245,7 @@
 }
 
 .invaders-keyboard-hint {
+  flex: 0 0 auto;
   margin: 14px 0 0;
   color: var(--invaders-muted);
   font-size: 9px;
@@ -247,7 +258,7 @@
 
 @media (max-width: 640px) {
   .space-invaders {
-    padding: 14px;
+    padding: var(--game-card-padding, 14px);
     border-radius: 16px;
   }
 
@@ -255,8 +266,4 @@
     padding: 0 10px;
   }
 
-  .invaders-arena {
-    height: min(55dvh, 430px);
-    min-height: 300px;
-  }
 }

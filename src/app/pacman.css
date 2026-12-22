@@ -1,7 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
   width: min(100%, 960px);
-  margin: 10px auto 0;
+  margin: 0 auto;
 }
 
 .pacman-game {
@@ -10,7 +12,11 @@
   --pacman-text: #e7edf5;
   --pacman-muted: #91a0b4;
   --pacman-accent: #facc15;
-  padding: 22px;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  padding: var(--game-card-padding, 22px);
   overflow: hidden;
   border: 1px solid var(--pacman-border);
   border-radius: 20px;
@@ -30,7 +36,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: var(--game-header-gap, 18px);
 }
 
 .pacman-eyebrow,
@@ -61,8 +67,9 @@
 .pacman-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: 78px;
-  margin-bottom: 14px;
+  min-height: var(--game-stat-min-height, 78px);
+  margin-bottom: var(--game-stat-gap, 14px);
+  flex: 0 0 auto;
   border: 1px solid var(--pacman-border);
   border-radius: 13px;
   background: rgb(148 163 184 / 3%);
@@ -90,7 +97,8 @@
 
 .pacman-scene {
   position: relative;
-  height: clamp(340px, 45vw, 520px);
+  min-height: 0;
+  flex: 1 1 0;
   overflow: hidden;
   border: 1px solid var(--pacman-border);
   border-radius: 14px;
@@ -187,7 +195,8 @@
 
 .pacman-controls {
   display: flex;
-  min-height: 130px;
+  flex: 0 0 auto;
+  min-height: var(--game-control-height, 130px);
   align-items: center;
   justify-content: space-between;
   gap: 18px;
@@ -197,14 +206,16 @@
 
 .pacman-dpad {
   display: grid;
-  grid-template: repeat(2, 54px) / repeat(3, 58px);
+  grid-template:
+    repeat(2, var(--game-dpad-row, 54px))
+    / repeat(3, var(--game-dpad-column, 58px));
   gap: 6px;
 }
 
 .pacman-direction {
   display: grid;
-  min-width: 52px;
-  min-height: 48px;
+  min-width: var(--game-touch-button-width, 52px);
+  min-height: var(--game-touch-button-height, 48px);
   place-items: center;
   border: 1px solid var(--pacman-border);
   border-radius: 14px;
@@ -255,7 +266,7 @@
 
 @media (max-width: 640px) {
   .pacman-game {
-    padding: 14px;
+    padding: var(--game-card-padding, 14px);
     border-radius: 16px;
   }
 
@@ -263,19 +274,16 @@
     padding: 0 9px;
   }
 
-  .pacman-scene {
-    height: min(55dvh, 430px);
-    min-height: 300px;
-  }
-
   .pacman-controls {
-    min-height: 118px;
+    min-height: var(--game-control-height, 118px);
     gap: 8px;
     padding-inline: 0;
   }
 
   .pacman-dpad {
-    grid-template: repeat(2, 46px) / repeat(3, 48px);
+    grid-template:
+      repeat(2, var(--game-dpad-row, 46px))
+      / repeat(3, var(--game-dpad-column, 48px));
     gap: 4px;
   }
 

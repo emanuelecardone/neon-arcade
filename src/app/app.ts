@@ -241,6 +241,7 @@ const translations = {
 export class App {
   private readonly storage = this.getStorage();
   private readonly destroyRef = inject(DestroyRef);
+  private readonly appShell = viewChild<ElementRef<HTMLDivElement>>('appShell');
   private readonly chatMessageList = viewChild<ElementRef<HTMLDivElement>>('chatMessageList');
   protected readonly mobileInput = window.matchMedia('(pointer: coarse)').matches;
   private intervalId: number | undefined;
@@ -334,6 +335,12 @@ export class App {
   }
 
   protected selectGame(game: Exclude<ActiveGame, 'menu'>): void {
+    const appShell = this.appShell()?.nativeElement;
+    if (appShell) {
+      appShell.scrollTop = 0;
+      appShell.scrollLeft = 0;
+    }
+
     if (game === 'shooting') {
       this.stopTimer();
       this.gameState.set('ready');
