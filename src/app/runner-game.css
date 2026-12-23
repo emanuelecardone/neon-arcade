@@ -43,10 +43,10 @@
 
 .runner-eyebrow,
 .runner-stat > span,
-.runner-key-hint,
 .runner-state,
-.runner-overlay-hint {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+.runner-overlay-hint,
+.runner-instructions {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   letter-spacing: 0.1em;
 }
 
@@ -66,10 +66,9 @@
 }
 
 .runner-stats {
-  display: flex;
-  min-height: var(--game-stat-min-height, 78px);
-  align-items: center;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: var(--game-stat-min-height, 72px);
   margin-bottom: var(--game-stat-gap, 14px);
   flex: 0 0 auto;
   border: 1px solid var(--runner-border);
@@ -79,11 +78,15 @@
 
 .runner-stat {
   display: flex;
-  min-width: 125px;
   flex-direction: column;
+  justify-content: center;
   gap: 6px;
   padding: 0 18px;
   border-right: 1px solid var(--runner-border);
+}
+
+.runner-stat:last-child {
+  border-right: 0;
 }
 
 .runner-stat > span {
@@ -102,20 +105,6 @@
   color: var(--runner-muted);
   font-size: 10px;
   font-weight: 450;
-}
-
-.runner-actions {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 15px;
-}
-
-.runner-key-hint {
-  color: var(--runner-muted);
-  font-size: 9px;
-  text-align: right;
 }
 
 .runner-scene {
@@ -219,18 +208,53 @@
   font-size: 9px;
 }
 
+.runner-controls {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: var(--game-control-height, 92px);
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 10px 0;
+  touch-action: none;
+}
+
+.runner-jump-btn {
+  display: inline-flex;
+  min-width: 122px;
+  min-height: var(--game-touch-button-height, 56px);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgb(251 113 133 / 55%);
+  border-radius: 14px;
+  background: rgb(190 24 93 / 65%);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.runner-jump-btn:active {
+  border-color: #fb7185;
+}
+
 .runner-instructions {
   flex: 0 0 auto;
   margin: 14px 0 0;
   color: var(--runner-muted);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 9px;
-  letter-spacing: 0.1em;
   text-align: center;
 }
 
 @keyframes runner-pulse {
-  50% { opacity: 0.45; }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 @media (max-width: 640px) {
@@ -248,22 +272,12 @@
   }
 
   .runner-stat {
-    min-width: 82px;
     padding: 0 11px;
   }
 
-  .runner-stat > span,
-  .runner-key-hint {
+  .runner-stat > span {
     font-size: 8px;
     letter-spacing: 0.05em;
-  }
-
-  .runner-actions {
-    padding: 0 7px;
-  }
-
-  .runner-actions app-button {
-    flex: 0 0 auto;
   }
 
   .runner-scene {

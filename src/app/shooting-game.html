@@ -1,0 +1,172 @@
+<section class="intro">
+  <div class="eyebrow"><span class="eyebrow-line"></span>{{ copy().trainingSimulation }}</div>
+  <h1>{{ copy().title }}<span>.</span></h1>
+  <p>{{ copy().subtitle }}</p>
+</section>
+
+<section class="mission-card" [attr.aria-label]="copy().game">
+  <div class="mission-toolbar">
+    <div class="mission-details">
+      <div class="mission-name">
+        <span class="mission-icon"><app-icon name="crosshair" /></span>
+        <div>
+          <p class="eyebrow-small">{{ copy().activeMission }}</p>
+          <h2>
+            {{ copy().level }} <span>{{ currentLevel() }}</span><span class="muted-level">
+              / 100</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div class="level-progress" [attr.aria-label]="progressLabel()">
+        <span>{{ copy().progress }}</span>
+        <div class="progress-track"><div [style.width.%]="progressPercent()"></div></div>
+        <strong>{{ progressPercent() }}%</strong>
+      </div>
+    </div>
+    <app-button variant="icon" [ariaLabel]="copy().backToMenu" (clicked)="handleBack()">
+      <app-icon name="arrow-left" />
+    </app-button>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <span class="stat-label"><app-icon name="target" />{{ copy().targets }}</span>
+      <strong
+        >{{ targetsLeft() }}<small> / {{ totalTargets() }}</small></strong
+      >
+    </div>
+    <div class="stat">
+      <span class="stat-label"><app-icon name="clock" />{{ copy().timeLeft }}</span>
+      <strong [class.timer-warning]="secondsLeft() <= 10"
+        >{{ secondsLeft() }}<small> s</small></strong
+      >
+    </div>
+    <div class="stat">
+      <span class="stat-label"><app-icon name="bolt" />{{ copy().shots }}</span>
+      <strong
+        >{{ shotsFired() }}<small> / {{ copy().all }}</small></strong
+      >
+    </div>
+    <div class="stat best-stat">
+      <span class="stat-label"><app-icon name="trophy" />{{ copy().best }}</span>
+      <strong>{{ highestLevel() }}<small> / 100</small></strong>
+    </div>
+  </div>
+
+  <div
+    #gameBoard
+    class="game-board"
+    [class.board-playing]="gameState() === 'playing'"
+    [class.board-success]="gameState() === 'success'"
+    (pointermove)="aim($event)"
+    (pointerdown)="onPointerDown($event)"
+    (keydown)="handleBoardKey($event)"
+    tabindex="0"
+    [attr.aria-label]="boardLabel()"
+    [attr.aria-keyshortcuts]="'ArrowUp ArrowDown ArrowLeft ArrowRight Space'"
+    role="application"
+  >
+    <div class="board-grid" aria-hidden="true"></div>
+    <div class="board-vignette" aria-hidden="true"></div>
+    <div class="board-status">
+      <span class="live-dot" [class.live-dot-active]="gameState() === 'playing'"></span>
+      {{ stateLabel() }}
+    </div>
+
+    @if (gameState() === 'playing') {
+      @for (target of targets(); track target.id) {
+        <app-target [x]="target.x" [y]="target.y" [size]="targetSize()" />
+      }
+      <div
+        class="aim-reticle"
+        [style.left.%]="reticle().x"
+        [style.top.%]="reticle().y"
+        aria-hidden="true"
+      >
+        <span></span><i></i>
+      </div>
+    } @else {
+      <div class="board-overlay">
+        @if (gameState() === 'ready') {
+          <div class="overlay-icon"><app-icon name="crosshair" /></div>
+          <p class="eyebrow-small">{{ copy().simulationReady }}</p>
+          <h3>{{ copy().readyTitle }}</h3>
+          <p class="overlay-description">{{ copy().readyDescription }}</p>
+          <app-button (clicked)="startLevel()">
+            {{ copy().startMission }} <app-icon name="arrow" />
+          </app-button>
+          <span class="control-hint">{{
+            mobileInput ? copy().mobileControlHint : copy().controlHint
+          }}</span>
+        } @else if (gameState() === 'success') {
+          <div class="overlay-icon success-icon"><app-icon name="check" /></div>
+          <p class="eyebrow-small">{{ copy().missionComplete }}</p>
+          <h3>{{ copy().level }} {{ currentLevel() }} {{ copy().cleared }}</h3>
+          <p class="overlay-description">{{ copy().successDescription }}</p>
+          @if (currentLevel() < 100) {
+            <app-button (clicked)="goToNextLevel()">
+              {{ copy().nextLevel }} <app-icon name="arrow" />
+            </app-button>
+          } @else {
+            <app-button (clicked)="startLevel()">{{ copy().playAgain }}</app-button>
+          }
+        } @else {
+          <div class="overlay-icon failed-icon"><app-icon name="refresh" /></div>
+          <p class="eyebrow-small">{{ copy().missionFailed }}</p>
+          <h3>{{ copy().timeExpired }}</h3>
+          <p class="overlay-description">{{ copy().failedDescription }}</p>
+          <app-button (clicked)="startLevel()">
+            {{ copy().retry }} <app-icon name="refresh" />
+          </app-button>
+        }
+      </div>
+    }
+
+    <div class="board-coordinates" aria-hidden="true">
+      X {{ coordinateLabel().x }} <span>/</span> Y {{ coordinateLabel().y }}
+    </div>
+  </div>
+
+  @if (gameState() === 'playing') {
+    <div class="mobile-controls">
+      <div
+        class="joystick"
+        [attr.aria-label]="copy().joystick"
+        role="application"
+        (pointerdown)="onJoystickDown($event)"
+        (pointermove)="onJoystickMove($event)"
+        (pointerup)="onJoystickUp($event)"
+        (pointercancel)="onJoystickUp($event)"
+        (lostpointercapture)="onJoystickUp($event)"
+      >
+        <span class="joystick-ring"></span>
+        <span class="joystick-knob" [style.transform]="joystickTransform()"></span>
+      </div>
+      <span class="mobile-hint">{{ copy().aimWithStick }}</span>
+      <app-button
+        class="fire-button"
+        variant="fire"
+        [ariaLabel]="copy().fire"
+        (clicked)="shootAtReticle()"
+      >
+        <app-icon name="bolt" /><span>{{ copy().fire }}</span>
+      </app-button>
+    </div>
+  }
+
+  <div class="mission-footer">
+    <span
+      ><span class="footer-led"></span>{{ copy().allTargets }}
+      <strong>{{ totalTargets() }}</strong></span
+    >
+    <span
+      >{{ copy().levelDifficulty }} <strong>{{ difficultyLabel() }}</strong></span
+    >
+    <span class="footer-right"
+      >{{ copy().unlockedThrough }} <strong>{{ highestLevel() }}</strong></span
+    >
+  </div>
+</section>
+
+<p class="page-note"><app-icon name="shield" /> {{ copy().practiceNote }}</p>

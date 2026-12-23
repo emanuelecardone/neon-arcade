@@ -45,7 +45,7 @@
 .invaders-status,
 .invaders-hint,
 .invaders-keyboard-hint {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   letter-spacing: 0.1em;
 }
 
@@ -200,7 +200,7 @@
   flex: 0 0 auto;
   min-height: var(--game-control-height, 92px);
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   padding: 12px 10px 0;
   touch-action: none;
@@ -253,7 +253,9 @@
 }
 
 @keyframes invader-pulse {
-  50% { opacity: 0.45; }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 @media (max-width: 640px) {
@@ -265,5 +267,4 @@
   .invader-stat {
     padding: 0 10px;
   }
-
 }

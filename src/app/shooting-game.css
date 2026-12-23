@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+:host > .intro,
+:host ~ .page-note,
+.page-note {
+  display: none;
+}
+
+.mission-card {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+}
+
+.game-board {
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.mission-toolbar,
+.stat-strip,
+.mission-footer {
+  flex: 0 0 auto;
+}

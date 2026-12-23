@@ -18,21 +18,6 @@
       <span>{{ copy().best }}</span>
       <strong>{{ bestDistance() }}<small> m</small></strong>
     </div>
-    <div class="runner-actions">
-      @if (phase() === 'running') {
-        @if (mobileInput) {
-          <app-button variant="fire" [ariaLabel]="copy().jump" (clicked)="jump()">
-            <app-icon name="arrow" /><span>{{ copy().jump }}</span>
-          </app-button>
-        } @else {
-          <span class="runner-key-hint">{{ copy().keyboardHint }}</span>
-        }
-      } @else {
-        <span class="runner-key-hint">{{
-          mobileInput ? copy().touchHint : copy().keyboardHint
-        }}</span>
-      }
-    </div>
   </div>
 
   <div class="runner-scene" [class.runner-active]="phase() === 'running'">
@@ -76,9 +61,18 @@
     }
   </div>
 
-  @if (phase() === 'running') {
-    <p class="runner-instructions">
-      {{ mobileInput ? copy().touchHint : copy().keyboardHint }}
-    </p>
+  @if (phase() === 'running' && mobileInput) {
+    <div class="runner-controls" [attr.aria-label]="copy().touchHint">
+      <button
+        type="button"
+        class="runner-jump-btn"
+        [attr.aria-label]="copy().jump"
+        (pointerdown)="jump()"
+      >
+        <app-icon name="arrow" /><span>{{ copy().jump }}</span>
+      </button>
+    </div>
+  } @else if (phase() === 'running') {
+    <p class="runner-instructions">{{ copy().keyboardHint }}</p>
   }
 </section>
