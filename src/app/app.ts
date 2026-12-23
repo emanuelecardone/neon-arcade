@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { GameButtonComponent } from './game-button';
 import { GameCardComponent } from './game-card';
 import { GameIconComponent } from './game-icon';
@@ -298,6 +299,7 @@ export class App {
   protected readonly joystickTransform = signal('translate(-50%, -50%)');
 
   constructor() {
+    injectAnalytics();
     this.refreshTranslations();
     this.destroyRef.onDestroy(() => this.stopTimer());
 
